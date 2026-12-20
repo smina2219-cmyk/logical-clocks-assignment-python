@@ -234,6 +234,22 @@ def main() -> None:
         p.paragraph_format.left_indent = Cm(1)
         for r in p.runs: r.font.name = "Courier New"; r.font.size = Pt(10)
 
+
+    add_heading(doc, "Приложение Д. Полный журнал событий и исходные значения", 1)
+    add_body(doc, "Ниже повторены все строки events.csv с исходными полями: тип события, сосед, текст сообщения, Lamport timestamp и Vector Clock. Это позволяет проверить не только агрегированные числа, но и каждую запись сценария.")
+    add_table(doc, ["event_id", "process_id", "event_type", "peer", "message", "lamport", "vector"], [[e["event_id"], e["process_id"], e["event_type"], e["peer"], e["message"], e["lamport_timestamp"], e["vector_clock"]] for e in events])
+    add_heading(doc, "Приложение Е. Полный эксперимент с конфликтом", 1)
+    add_table(doc, ["Элемент", "Значение"], [
+        ["initial", json.dumps(conflict["initial"], ensure_ascii=False)],
+        ["update_p1", json.dumps(conflict["update_p1"], ensure_ascii=False)],
+        ["update_p2", json.dumps(conflict["update_p2"], ensure_ascii=False)],
+        ["concurrent", conflict["concurrent"]],
+        ["lww", json.dumps(conflict["lww"], ensure_ascii=False)],
+        ["merge", json.dumps(conflict["merge"], ensure_ascii=False)],
+        ["conflicts_detected", conflict["conflicts_detected"]],
+    ])
+    add_body(doc, "Эта таблица соответствует содержимому results/conflict_results.json и фиксирует исходные векторы обеих независимых операций, а также результаты обоих resolver-режимов.")
+
     doc.save(DOCX)
     print(DOCX)
 
