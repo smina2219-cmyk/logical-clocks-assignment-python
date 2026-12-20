@@ -1,0 +1,47 @@
+{
+  "initial": {
+    "key": "x",
+    "value": 0,
+    "vector_clock": [
+      0,
+      0,
+      0
+    ]
+  },
+  "update_p1": {
+    "operation": "x = x + 1",
+    "value": 1,
+    "vector_clock": [
+      1,
+      0,
+      0
+    ]
+  },
+  "update_p2": {
+    "operation": "x = x * 2",
+    "value": 0,
+    "vector_clock": [
+      0,
+      1,
+      0
+    ]
+  },
+  "concurrent": true,
+  "lww": {
+    "value": 0,
+    "vector_clock": [
+      0,
+      1,
+      0
+    ]
+  },
+  "merge": {
+    "value": 1,
+    "vector_clock": [
+      1,
+      1,
+      0
+    ]
+  },
+  "conflicts_detected": 1
+}

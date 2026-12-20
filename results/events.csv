@@ -1,0 +1,13 @@
+event_id,process_id,event_type,peer,message,key,value,lamport_timestamp,vector_clock
+1,P1,INTERNAL,,prepare update,,,1,"[1, 0, 0]"
+2,P1,SEND,P2,m1: request,,,2,"[2, 0, 0]"
+3,P2,RECEIVE,P1,m1: request,,,3,"[2, 1, 0]"
+4,P2,SEND,P3,m2: forward,,,4,"[2, 2, 0]"
+5,P3,RECEIVE,P2,m2: forward,,,5,"[2, 2, 1]"
+6,P3,INTERNAL,,local computation,,,6,"[2, 2, 2]"
+7,P3,SEND,P1,m3: result,,,7,"[2, 2, 3]"
+8,P1,RECEIVE,P3,m3: result,,,8,"[3, 2, 3]"
+9,P1,SEND,P3,m4: confirmation,,,9,"[4, 2, 3]"
+10,P3,RECEIVE,P1,m4: confirmation,,,10,"[4, 2, 4]"
+11,P2,SEND,P1,m5: independent update,,,5,"[2, 3, 0]"
+12,P1,RECEIVE,P2,m5: independent update,,,10,"[5, 3, 3]"

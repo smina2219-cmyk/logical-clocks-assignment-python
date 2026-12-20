@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "logical-clocks-assignment"
+version = "1.0.0"
+description = "Lamport and vector clock simulation with conflict detection"
+requires-python = ">=3.10"
+dependencies = ["matplotlib>=3.8", "pytest>=8.0", "python-docx>=1.1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
